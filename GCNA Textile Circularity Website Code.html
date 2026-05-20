@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GCNA Textile Circularity Program | Goodwill of Central & Northern Arizona</title>
+  <meta name="description" content="A proven textile grading model for Goodwill member organizations — 300% revenue uplift from donations you already receive.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ===================== RESET ===================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Jost', system-ui, sans-serif; color: #0A2C5E; background: #fff; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    img { max-width: 100%; }
+    a { color: inherit; }
+
+    /* ===================== VARIABLES ===================== */
+    :root {
+      --navy:       #0A2C5E;
+      --navy-mid:   #0D3570;
+      --teal:       #00B2A9;
+      --teal-light: #00C9BF;
+      --teal-pale:  #E6F7F6;
+      --green:      #00A86B;
+      --orange:     #FF7A22;
+      --red:        #E30613;
+      --mist:       #F2F6FA;
+      --border:     rgba(10, 44, 94, 0.10);
+      --border-lt:  rgba(255, 255, 255, 0.10);
+      --text-body:  #2E4A72;
+      --text-muted: #5A7399;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans:  'Jost', system-ui, sans-serif;
+      --wrap: 1100px;
+    }
+
+    /* ===================== HELPERS ===================== */
+    .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 32px; }
+    section { padding: 96px 32px; }
+    .eyebrow {
+      font-family: var(--sans); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--teal); margin-bottom: 14px; display: block;
+    }
+    .sec-head { text-align: center; margin-bottom: 60px; }
+    .sec-head h2 { font-family: var(--serif); font-size: clamp(32px, 4vw, 50px); font-weight: 700; color: var(--navy); line-height: 1.12; }
+    .sec-head p { font-family: var(--sans); font-size: 17px; font-weight: 300; color: var(--text-body); max-width: 560px; margin: 16px auto 0; line-height: 1.8; }
+    .sec-head.light h2 { color: #fff; }
+    .sec-head.light p  { color: rgba(255,255,255,0.60); }
+    .fade-in { opacity: 0; transform: translateY(28px); transition: opacity 0.75s ease, transform 0.75s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+    .delay-3 { transition-delay: 0.3s; }
+
+    /* ===================== NAV ===================== */
+    #nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      padding: 18px 36px; display: flex; align-items: center; justify-content: space-between;
+      transition: background 0.35s, box-shadow 0.35s;
+    }
+    #nav.scrolled {
+      background: rgba(255,255,255,0.97);
+      box-shadow: 0 1px 0 rgba(0,0,0,0.07);
+      backdrop-filter: blur(10px);
+    }
+    .nav-logo { font-family: var(--sans); font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.9); letter-spacing: 0.04em; transition: color 0.3s; }
+    .nav-logo strong { color: var(--teal); font-weight: 600; }
+    #nav.scrolled .nav-logo { color: var(--navy); }
+    .nav-right { display: flex; align-items: center; gap: 20px; }
+    .nav-pdf { font-family: var(--sans); font-size: 12px; font-weight: 400; color: rgba(255,255,255,0.55); text-decoration: none; letter-spacing: 0.04em; transition: color 0.2s; }
+    .nav-pdf:hover { color: rgba(255,255,255,0.9); }
+    #nav.scrolled .nav-pdf { color: var(--text-muted); }
+    #nav.scrolled .nav-pdf:hover { color: var(--navy); }
+    .nav-cta {
+      font-family: var(--sans); font-size: 13px; font-weight: 500;
+      background: var(--teal); color: #fff; padding: 10px 24px;
+      border-radius: 3px; text-decoration: none; letter-spacing: 0.04em;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .nav-cta:hover { background: var(--teal-light); transform: translateY(-1px); }
+
+    /* ===================== HERO ===================== */
+    #hero {
+      min-height: 100vh; background: var(--navy);
+      display: flex; flex-direction: column;
+      position: relative; overflow: hidden; padding: 0;
+    }
+    .hero-dots {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image: radial-gradient(rgba(255,255,255,0.035) 1.5px, transparent 1.5px);
+      background-size: 30px 30px;
+    }
+    .hero-glow {
+      position: absolute; top: -180px; right: -120px;
+      width: 700px; height: 700px; pointer-events: none;
+      background: radial-gradient(circle, rgba(23,165,137,0.10) 0%, transparent 65%);
+    }
+    .hero-glow-2 {
+      position: absolute; bottom: 80px; left: -200px;
+      width: 500px; height: 500px; pointer-events: none;
+      background: radial-gradient(circle, rgba(21,43,110,0.5) 0%, transparent 70%);
+    }
+    .hero-body {
+      flex: 1; display: flex; align-items: center;
+      position: relative; z-index: 2;
+      max-width: var(--wrap); margin: 0 auto; width: 100%;
+      padding: 140px 32px 60px;
+    }
+    .hero-inner { max-width: 800px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--sans); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--teal); margin-bottom: 28px;
+    }
+    .hero-badge::before { content:''; display:block; width:28px; height:1px; background:var(--teal); }
+    .hero-h1 {
+      font-family: var(--serif); font-size: clamp(44px, 6.5vw, 82px);
+      font-weight: 700; color: #fff; line-height: 1.06; letter-spacing: -0.01em;
+      margin-bottom: 28px;
+    }
+    .hero-h1 em { font-style: normal; color: var(--teal); }
+    .hero-sub {
+      font-family: var(--sans); font-size: clamp(15px, 1.6vw, 18px);
+      font-weight: 300; color: rgba(255,255,255,0.68);
+      max-width: 600px; line-height: 1.82; margin-bottom: 44px;
+    }
+    .hero-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 18px; }
+    .btn-primary {
+      font-family: var(--sans); font-size: 14px; font-weight: 500;
+      background: var(--teal); color: #fff; padding: 15px 32px;
+      border-radius: 3px; text-decoration: none; letter-spacing: 0.04em;
+      transition: background 0.2s, transform 0.15s; display: inline-block;
+    }
+    .btn-primary:hover { background: var(--teal-light); transform: translateY(-1px); }
+    .btn-ghost {
+      font-family: var(--sans); font-size: 14px; font-weight: 400;
+      border: 1px solid rgba(255,255,255,0.28); color: rgba(255,255,255,0.82);
+      padding: 15px 32px; border-radius: 3px; text-decoration: none;
+      letter-spacing: 0.04em; transition: all 0.2s; display: inline-block;
+    }
+    .btn-ghost:hover { border-color: rgba(255,255,255,0.7); color: #fff; }
+    .hero-pdf-link {
+      font-family: var(--sans); font-size: 13px; font-weight: 400;
+      color: rgba(255,255,255,0.42); text-decoration: none;
+      letter-spacing: 0.04em; transition: color 0.2s;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .hero-pdf-link:hover { color: rgba(255,255,255,0.75); }
+    .stat-bar {
+      position: relative; z-index: 2;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid rgba(255,255,255,0.07);
+      background: rgba(255,255,255,0.03);
+    }
+    .stat-item {
+      padding: 30px 20px; text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.07);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-family: var(--serif); font-size: clamp(30px, 3.5vw, 46px);
+      font-weight: 700; color: #fff; line-height: 1; margin-bottom: 7px;
+      letter-spacing: -0.02em;
+    }
+    .stat-num .accent { color: var(--teal); }
+    .stat-lbl {
+      font-family: var(--sans); font-size: 11px; font-weight: 400;
+      color: rgba(255,255,255,0.42); letter-spacing: 0.08em; text-transform: uppercase;
+    }
+
+    /* ===================== JOURNEY ===================== */
+    #journey { background: #fff; padding: 72px 32px; }
+    .journey-flow {
+      display: flex; align-items: flex-start;
+      justify-content: center; position: relative;
+      max-width: 980px; margin: 0 auto;
+    }
+    .j-step {
+      flex: 1; display: flex; flex-direction: column;
+      align-items: center; text-align: center;
+      padding: 0 6px; position: relative;
+    }
+    .j-node {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: var(--mist); border: 1.5px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--serif); font-size: 19px; font-weight: 700;
+      color: var(--navy); margin-bottom: 14px;
+      position: relative; z-index: 2;
+      transition: background 0.25s, border-color 0.25s, color 0.25s;
+    }
+    .j-step:hover .j-node { background: var(--teal); border-color: var(--teal); color: #fff; }
+    .j-line {
+      position: absolute; top: 26px;
+      left: calc(50% + 27px); right: calc(-50% + 27px);
+      height: 1.5px; background: var(--border); z-index: 1;
+    }
+    .j-step:last-child .j-line { display: none; }
+    .j-label { font-family: var(--sans); font-size: 13px; font-weight: 500; color: var(--navy); margin-bottom: 4px; line-height: 1.3; }
+    .j-sub   { font-family: var(--sans); font-size: 11px; color: var(--text-muted); line-height: 1.45; }
+
+    /* ===================== OPPORTUNITY ===================== */
+    #opportunity { background: var(--mist); }
+    .opp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; max-width: var(--wrap); margin: 0 auto; }
+    .opp-mission h3 { font-family: var(--serif); font-size: 26px; font-weight: 600; color: var(--navy); margin-bottom: 20px; line-height: 1.25; }
+    .opp-mission p  { font-family: var(--sans); font-size: 16px; font-weight: 300; color: var(--text-body); line-height: 1.85; margin-bottom: 18px; }
+    .honesty-note {
+      border-left: 3px solid var(--teal); padding: 16px 20px;
+      background: rgba(23,165,137,0.06);
+      font-family: var(--sans); font-size: 14px; color: var(--text-body); line-height: 1.75;
+      margin-top: 6px;
+    }
+    .opp-math h3 { font-family: var(--serif); font-size: 26px; font-weight: 600; color: var(--navy); margin-bottom: 20px; line-height: 1.25; }
+    .math-tbl { width: 100%; border-collapse: collapse; margin-bottom: 24px; }
+    .math-tbl th {
+      font-family: var(--sans); font-size: 10px; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted);
+      padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border);
+    }
+    .math-tbl th:not(:first-child) { text-align: right; }
+    .math-tbl td {
+      font-family: var(--sans); font-size: 15px; padding: 13px 14px;
+      border-bottom: 1px solid var(--border); color: var(--text-body);
+    }
+    .math-tbl td:not(:first-child) { text-align: right; }
+    .math-tbl tr.hi td { background: var(--teal-pale); font-weight: 600; color: var(--navy); }
+    .math-tbl tr.hi td:last-child { color: var(--teal); }
+    .opp-callout {
+      background: var(--navy); border-radius: 4px; padding: 24px;
+      font-family: var(--sans); font-size: 15px; font-weight: 300;
+      color: rgba(255,255,255,0.78); line-height: 1.8;
+    }
+    .opp-callout strong { color: var(--teal); font-weight: 500; }
+
+    /* ===================== HOW IT WORKS ===================== */
+    #phases { background: #fff; }
+    .phases-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 0; margin: 0 auto 36px; max-width: var(--wrap); border: 1px solid var(--border); }
+    .phase-card {
+      padding: 40px 32px; position: relative; overflow: hidden;
+      border-right: 1px solid var(--border);
+      transition: box-shadow 0.3s, transform 0.3s;
+    }
+    .phase-card:last-child { border-right: none; }
+    .phase-card:hover { box-shadow: 0 16px 48px rgba(13,31,78,0.09); transform: translateY(-3px); z-index: 1; }
+    .phase-ghost-num {
+      font-family: var(--serif); font-size: 100px; font-weight: 700;
+      color: var(--teal); opacity: 0.08; line-height: 1;
+      position: absolute; bottom: -10px; right: 16px; pointer-events: none;
+    }
+    .phase-tag { font-family: var(--sans); font-size: 10px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--teal); margin-bottom: 10px; }
+    .phase-name { font-family: var(--serif); font-size: 28px; font-weight: 700; color: var(--navy); margin-bottom: 5px; }
+    .phase-sub  { font-family: var(--sans); font-size: 13px; color: var(--text-muted); margin-bottom: 24px; font-style: italic; }
+    .phase-list { list-style: none; }
+    .phase-list li {
+      font-family: var(--sans); font-size: 14px; color: var(--text-body);
+      padding: 9px 0; border-bottom: 1px solid var(--border);
+      display: flex; gap: 10px; align-items: flex-start; line-height: 1.6;
+    }
+    .phase-list li:last-child { border-bottom: none; }
+    .phase-list li::before { content: '→'; color: var(--teal); flex-shrink: 0; font-size: 12px; margin-top: 2px; }
+    .tl-strip {
+      max-width: var(--wrap); margin: 0 auto;
+      background: var(--mist); border-radius: 4px;
+      padding: 22px 32px; display: flex; align-items: center;
+    }
+    .tl-node { flex-shrink: 0; text-align: center; }
+    .tl-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--teal); margin: 0 auto 7px; }
+    .tl-label { font-family: var(--sans); font-size: 11px; font-weight: 500; color: var(--navy); }
+    .tl-sub   { font-family: var(--sans); font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+    .tl-line  { flex: 1; height: 1px; background: var(--border); margin-bottom: 16px; }
+
+    /* ===================== WHY GCNA (dark) ===================== */
+    #why { background: var(--navy); }
+    .why-grid {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      border: 1px solid var(--border-lt); gap: 0;
+      max-width: var(--wrap); margin: 0 auto;
+    }
+    .why-card {
+      padding: 36px 28px;
+      border-right: 1px solid var(--border-lt);
+      border-bottom: 1px solid var(--border-lt);
+      transition: background 0.25s;
+    }
+    .why-card:hover { background: rgba(255,255,255,0.05); }
+    .why-card:nth-child(3), .why-card:nth-child(6) { border-right: none; }
+    .why-card:nth-child(4), .why-card:nth-child(5), .why-card:nth-child(6) { border-bottom: none; }
+    .why-icon { font-size: 22px; margin-bottom: 14px; display: block; }
+    .why-title { font-family: var(--serif); font-size: 20px; font-weight: 600; color: #fff; margin-bottom: 10px; line-height: 1.3; }
+    .why-text  { font-family: var(--sans); font-size: 14px; color: rgba(255,255,255,0.56); line-height: 1.8; }
+
+    /* ===================== RIGOR ===================== */
+    #rigor { background: var(--mist); }
+    .rigor-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; max-width: var(--wrap); margin: 0 auto; }
+    .rigor-text h2 { font-family: var(--serif); font-size: clamp(28px, 3.5vw, 44px); font-weight: 700; color: var(--navy); line-height: 1.15; margin-bottom: 20px; }
+    .rigor-text p  { font-family: var(--sans); font-size: 16px; color: var(--text-body); line-height: 1.85; margin-bottom: 16px; font-weight: 300; }
+    .metrics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .metric-card { background: #fff; border: 1px solid var(--border); padding: 24px; border-radius: 3px; }
+    .metric-num  { font-family: var(--serif); font-size: 38px; font-weight: 700; color: var(--navy); line-height: 1; margin-bottom: 6px; }
+    .metric-num span { font-size: 26px; color: var(--teal); }
+    .metric-lbl  { font-family: var(--sans); font-size: 12px; color: var(--text-muted); line-height: 1.55; }
+
+    /* ===================== QUALIFICATION ===================== */
+    #qualify { background: #fff; }
+    .qualify-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 72px; max-width: var(--wrap); margin: 0 auto; }
+    .qualify-grid h2 { font-family: var(--serif); font-size: clamp(28px, 3.5vw, 44px); font-weight: 700; color: var(--navy); line-height: 1.15; margin-bottom: 18px; }
+    .qualify-grid > div > p { font-family: var(--sans); font-size: 16px; color: var(--text-body); line-height: 1.85; margin-bottom: 28px; font-weight: 300; }
+    .checklist { list-style: none; }
+    .checklist li {
+      display: flex; gap: 14px; align-items: flex-start;
+      padding: 13px 0; border-bottom: 1px solid var(--border);
+      font-family: var(--sans); font-size: 15px; color: var(--text-body); line-height: 1.65;
+    }
+    .checklist li:last-child { border-bottom: none; }
+    .chk { color: var(--teal); font-size: 15px; margin-top: 2px; flex-shrink: 0; }
+    .chk-bold { font-weight: 500; color: var(--navy); }
+    .warn-box {
+      background: #FFF8E7; border-left: 4px solid #F59E0B;
+      padding: 18px 20px; margin-bottom: 18px; border-radius: 0 3px 3px 0;
+      font-family: var(--sans); font-size: 14px; color: #78350F; line-height: 1.75;
+    }
+    .warn-box strong { font-weight: 600; }
+    .pilot-box {
+      background: var(--teal-pale); border-left: 4px solid var(--teal);
+      padding: 20px; border-radius: 0 3px 3px 0;
+      font-family: var(--sans); font-size: 14px; color: #064E3B; line-height: 1.75;
+    }
+    .pilot-box strong { font-weight: 600; color: #0D6B54; }
+
+    /* ===================== PATH ===================== */
+    #path { background: var(--mist); }
+    .steps { max-width: 780px; margin: 0 auto; }
+    .step-row {
+      display: flex; gap: 24px; align-items: flex-start;
+      padding: 26px 0; border-bottom: 1px solid var(--border);
+      transition: padding-left 0.2s;
+    }
+    .step-row:last-child { border-bottom: none; }
+    .step-row:hover { padding-left: 6px; }
+    .step-circ {
+      width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+      background: #fff; border: 1.5px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--serif); font-size: 18px; font-weight: 700; color: var(--navy);
+      transition: background 0.25s, border-color 0.25s, color 0.25s;
+    }
+    .step-row:hover .step-circ { background: var(--teal); border-color: var(--teal); color: #fff; }
+    .step-title {
+      font-family: var(--serif); font-size: 21px; font-weight: 600;
+      color: var(--navy); margin-bottom: 7px; line-height: 1.25; display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+    }
+    .badge {
+      font-family: var(--sans); font-size: 10px; font-weight: 600;
+      background: var(--teal); color: #fff; padding: 3px 10px;
+      border-radius: 2px; letter-spacing: 0.06em; vertical-align: middle;
+    }
+    .step-desc { font-family: var(--sans); font-size: 15px; color: var(--text-body); line-height: 1.78; }
+
+    /* ===================== FAQ ===================== */
+    #faq { background: #fff; }
+    .faq-wrap { max-width: 740px; margin: 0 auto; }
+    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-q {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 22px 0; cursor: pointer; gap: 16px;
+      font-family: var(--sans); font-size: 16px; font-weight: 500;
+      color: var(--navy); list-style: none; transition: color 0.2s;
+      user-select: none;
+    }
+    .faq-q:hover { color: var(--teal); }
+    .faq-icon { font-size: 22px; color: var(--teal); flex-shrink: 0; transition: transform 0.3s; line-height: 1; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-a {
+      max-height: 0; overflow: hidden;
+      font-family: var(--sans); font-size: 15px; color: var(--text-body);
+      line-height: 1.85; transition: max-height 0.38s ease, padding-bottom 0.2s;
+    }
+    .faq-item.open .faq-a { max-height: 400px; padding-bottom: 24px; }
+
+    /* ===================== CTA ===================== */
+    #cta { background: var(--navy); }
+    #cta .wrap { max-width: 720px; }
+    .cta-head { font-family: var(--serif); font-size: clamp(34px, 4.5vw, 58px); font-weight: 700; color: #fff; line-height: 1.08; margin-bottom: 16px; }
+    .cta-sub  { font-family: var(--sans); font-size: 17px; font-weight: 300; color: rgba(255,255,255,0.60); margin-bottom: 48px; line-height: 1.75; }
+    .form-shell {
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 6px; padding: 40px; margin-bottom: 44px;
+      min-height: 120px; display: flex; align-items: center; justify-content: center;
+    }
+    /* ── Replace the form-shell div with your Tally embed iframe ── */
+    .form-placeholder { text-align: center; }
+    .form-placeholder p { font-family: var(--sans); font-size: 14px; color: rgba(255,255,255,0.35); line-height: 1.7; }
+    .form-placeholder code { font-size: 12px; background: rgba(255,255,255,0.08); padding: 2px 8px; border-radius: 3px; color: rgba(255,255,255,0.5); }
+    .what-next { margin-bottom: 44px; }
+    .what-next h4 {
+      font-family: var(--sans); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--teal); margin-bottom: 20px;
+    }
+    .next-row { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 14px; }
+    .next-n { font-family: var(--serif); font-size: 24px; font-weight: 700; color: rgba(255,255,255,0.15); line-height: 1; flex-shrink: 0; width: 22px; }
+    .next-t { font-family: var(--sans); font-size: 15px; color: rgba(255,255,255,0.72); line-height: 1.7; }
+    .contact-block { border-top: 1px solid rgba(255,255,255,0.09); padding-top: 36px; }
+    .contact-name { font-family: var(--serif); font-size: 24px; font-weight: 600; color: #fff; margin-bottom: 4px; }
+    .contact-role { font-family: var(--sans); font-size: 13px; color: rgba(255,255,255,0.42); margin-bottom: 10px; }
+    .contact-email { font-family: var(--sans); font-size: 16px; color: var(--teal); text-decoration: none; transition: color 0.2s; }
+    .contact-email:hover { color: var(--teal-light); }
+    .contact-cred { font-family: var(--sans); font-size: 13px; color: rgba(255,255,255,0.38); margin-top: 10px; line-height: 1.7; font-style: italic; max-width: 480px; }
+
+    /* ===================== FOOTER ===================== */
+    footer {
+      background: #050F1F; padding: 28px 32px;
+      text-align: center; font-family: var(--sans);
+      font-size: 12px; color: rgba(255,255,255,0.22); line-height: 1.7;
+    }
+
+    /* ===================== RESPONSIVE ===================== */
+    @media (max-width: 960px) {
+      .opp-grid    { grid-template-columns: 1fr; gap: 48px; }
+      .phases-grid { grid-template-columns: 1fr; }
+      .phase-card  { border-right: none; border-bottom: 1px solid var(--border); }
+      .phase-card:last-child { border-bottom: none; }
+      .why-grid    { grid-template-columns: 1fr 1fr; }
+      .why-card:nth-child(3) { border-right: 1px solid var(--border-lt); }
+      .why-card:nth-child(4) { border-bottom: 1px solid var(--border-lt); }
+      .why-card:nth-child(2), .why-card:nth-child(4) { border-right: none; }
+      .rigor-grid  { grid-template-columns: 1fr; gap: 48px; }
+      .qualify-grid{ grid-template-columns: 1fr; gap: 40px; }
+      .stat-bar    { grid-template-columns: repeat(2,1fr); }
+      .stat-item   { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.07); }
+      .stat-item:nth-child(odd) { border-right: 1px solid rgba(255,255,255,0.07); }
+      .stat-item:last-child, .stat-item:nth-last-child(2) { border-bottom: none; }
+    }
+    @media (max-width: 640px) {
+      section { padding: 64px 20px; }
+      #nav { padding: 14px 20px; }
+      .nav-pdf { display: none; }
+      .hero-body { padding: 120px 20px 48px; }
+      .why-grid { grid-template-columns: 1fr; }
+      .why-card { border-right: none !important; }
+      .journey-flow { flex-wrap: wrap; gap: 28px 0; }
+      .j-step { min-width: 50%; }
+      .j-line { display: none; }
+      .tl-strip { flex-direction: column; gap: 16px; align-items: flex-start; }
+      .tl-line { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════ NAV ═══════════ -->
+<nav id="nav">
+  <div class="nav-logo">GCNA <strong>·</strong> Textile Circularity Program</div>
+  <div class="nav-right">
+    <a href="GCNA_Textile_Program_Master_Presentation.pdf" class="nav-pdf" download>↓ Download Overview</a>
+    <a href="#cta" class="nav-cta">Express Interest</a>
+  </div>
+</nav>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section id="hero">
+  <div class="hero-dots"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow-2"></div>
+
+  <div class="hero-body">
+    <div class="hero-inner">
+      <div class="hero-badge">Goodwill of Central &amp; Northern Arizona</div>
+      <h1 class="hero-h1">
+        Turn Your Salvage Into a<br>
+        <em>High-Margin Revenue Stream.</em>
+      </h1>
+      <p class="hero-sub">
+        GCNA has spent 8 years developing a textile grading model that enables Goodwill organizations to capture 300% more revenue from donations they already receive — with buyers secured, training included, and a zero-commitment pilot to prove it works before you decide.
+      </p>
+      <div class="hero-ctas">
+        <a href="#cta" class="btn-primary">Express Interest</a>
+        <a href="#journey" class="btn-ghost">See How It Works ↓</a>
+      </div>
+      <a href="GCNA_Textile_Program_Master_Presentation.pdf" class="hero-pdf-link" download>↓ Download Program Overview (PDF)</a>
+    </div>
+  </div>
+
+  <div class="stat-bar">
+    <div class="stat-item">
+      <div class="stat-num"><span class="counter" data-target="300">0</span><span class="accent">%</span></div>
+      <div class="stat-lbl">Revenue Uplift</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num"><span class="accent">$0.60</span><span style="font-size:60%;color:rgba(255,255,255,0.5)">/lb</span></div>
+      <div class="stat-lbl">Average Graded Price</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num"><span class="counter" data-target="7">0</span><span>–16</span><span style="font-size:60%;color:rgba(255,255,255,0.5);margin-left:3px">mo</span></div>
+      <div class="stat-lbl">Estimated ROI Timeline</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num"><span class="counter" data-target="8">0</span><span style="font-size:60%;color:rgba(255,255,255,0.5);margin-left:3px">yrs</span></div>
+      <div class="stat-lbl">Of Testing &amp; Refinement</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ PARTNER JOURNEY ═══════════ -->
+<section id="journey">
+  <div class="wrap">
+    <div class="sec-head fade-in">
+      <span class="eyebrow">Your path to partnership</span>
+      <h2>From Interest to Revenue —<br>A Clear, Proven Path.</h2>
+    </div>
+    <div class="journey-flow fade-in">
+      <div class="j-step">
+        <div class="j-node">1</div>
+        <div class="j-line"></div>
+        <div class="j-label">Express Interest</div>
+        <div class="j-sub">Submit the form below</div>
+      </div>
+      <div class="j-step">
+        <div class="j-node">2</div>
+        <div class="j-line"></div>
+        <div class="j-label">Discovery Call</div>
+        <div class="j-sub">30 min with GCNA team</div>
+      </div>
+      <div class="j-step">
+        <div class="j-node">3</div>
+        <div class="j-line"></div>
+        <div class="j-label">Zero-Commitment Pilot</div>
+        <div class="j-sub">Send 2–4 loads, receive ROI report</div>
+      </div>
+      <div class="j-step">
+        <div class="j-node">4</div>
+        <div class="j-line"></div>
+        <div class="j-label">Formal Onboarding</div>
+        <div class="j-sub">NDA, intake, readiness review</div>
+      </div>
+      <div class="j-step">
+        <div class="j-node">5</div>
+        <div class="j-line"></div>
+        <div class="j-label">First Revenue Load</div>
+        <div class="j-sub">Month 6+ post-onboarding</div>
+      </div>
+      <div class="j-step">
+        <div class="j-node">6</div>
+        <div class="j-label">Scale</div>
+        <div class="j-sub">Grow volume, improve pricing</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ OPPORTUNITY ═══════════ -->
+<section id="opportunity">
+  <div class="wrap">
+    <div class="sec-head fade-in">
+      <span class="eyebrow">The opportunity</span>
+      <h2>Same Textiles.<br>Fundamentally Different Returns.</h2>
+    </div>
+    <div class="opp-grid">
+      <div class="opp-mission fade-in">
+        <h3>Full Visibility. Responsible Destinations.</h3>
+        <p>Right now, when your salvage textiles leave your facility, visibility ends. Third-party graders capture the margin. Materials move through opaque supply chains — sometimes contributing to the market oversaturation and informal dumping that harms communities in the Global South.</p>
+        <p>This model changes that. GCNA manages every buyer relationship on behalf of all partners, routing materials to responsible domestic buyers and vetted export channels. For the first time, your organization knows exactly where every load goes — and captures the revenue it deserves.</p>
+        <div class="honesty-note">
+          Establishing a grading operation requires capital investment and operational commitment — which is exactly why the pilot exists: to validate the opportunity with your actual product mix before any decision is made.
+        </div>
+      </div>
+      <div class="opp-math fade-in delay-1">
+        <h3>The Math Is Simple.</h3>
+        <table class="math-tbl">
+          <thead>
+            <tr>
+              <th></th>
+              <th>Ungraded</th>
+              <th>Graded</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Price per lb</td>
+              <td>$0.15</td>
+              <td>$0.60 avg</td>
+            </tr>
+            <tr>
+              <td>Revenue / 40K lb load</td>
+              <td>$6,000</td>
+              <td>$24,000</td>
+            </tr>
+            <tr class="hi">
+              <td>Monthly revenue (3 loads)</td>
+              <td>$18,000</td>
+              <td>$72,000</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="opp-callout">
+          At 3 loads per month, this model generates <strong>$54,000 in additional monthly revenue</strong> from textiles your organization already receives — with an estimated ROI in as little as 7 months.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ HOW IT WORKS ═══════════ -->
+<section id="phases">
+  <div class="wrap">
+    <div class="sec-head fade-in">
+      <span class="eyebrow">How it works</span>
+      <h2>A Structured Model. Three Phases.</h2>
+      <p>Built over 8 years of operational refinement — not theory. You inherit a proven playbook, trained support, and buyers from Day 1.</p>
+    </div>
+    <div class="phases-grid fade-in">
+      <div class="phase-card">
+        <div class="phase-ghost-num">01</div>
+        <div class="phase-tag">Phase 1 · Months 1–6</div>
+        <div class="phase-name">Onboard</div>
+        <div class="phase-sub">Laying the foundation</div>
+        <ul class="phase-list">
+          <li>GCNA trainers visit your facility for hands-on setup and sorting instruction</li>
+          <li>Train-the-trainer program equips your leadership to manage grading independently</li>
+          <li>Weekly virtual check-ins throughout the ramp period</li>
+          <li>First full load reviewed and approved by GCNA before it ships</li>
+        </ul>
+      </div>
+      <div class="phase-card">
+        <div class="phase-ghost-num">02</div>
+        <div class="phase-tag">Phase 2 · Months 6–12+</div>
+        <div class="phase-name">Optimize</div>
+        <div class="phase-sub">Strengthening quality and consistency</div>
+        <ul class="phase-list">
+          <li>Bi-weekly operational calls with GCNA's support team</li>
+          <li>Quarterly on-site audits to maintain grading standards</li>
+          <li>Real-time error rate monitoring and targeted corrective feedback</li>
+          <li>Focus on meeting monthly load targets and improving yield per grader</li>
+        </ul>
+      </div>
+      <div class="phase-card">
+        <div class="phase-ghost-num">03</div>
+        <div class="phase-tag">Phase 3 · Ongoing</div>
+        <div class="phase-name">Scale</div>
+        <div class="phase-sub">Sustaining excellence</div>
+        <ul class="phase-list">
+          <li>Monthly calls and peer networking with Goodwill grading partners</li>
+          <li>Quarterly audits and annual recertification for QA personnel</li>
+          <li>Power BI performance dashboards and shared operational toolkits</li>
+          <li>Per-pound pricing increases as quality and volume improve over time</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tl-strip fade-in">
+      <div class="tl-node">
+        <div class="tl-dot"></div>
+        <div class="tl-label">Month 1</div>
+        <div class="tl-sub">Onboarding begins</div>
+      </div>
+      <div class="tl-line"></div>
+      <div class="tl-node">
+        <div class="tl-dot"></div>
+        <div class="tl-label">Month 3</div>
+        <div class="tl-sub">First quality audit</div>
+      </div>
+      <div class="tl-line"></div>
+      <div class="tl-node">
+        <div class="tl-dot"></div>
+        <div class="tl-label">Month 6</div>
+        <div class="tl-sub">First load authorized</div>
+      </div>
+      <div class="tl-line"></div>
+      <div class="tl-node">
+        <div class="tl-dot" style="background:rgba(255,255,255,0.3);border:2px solid var(--teal);"></div>
+        <div class="tl-label">Month 7–16</div>
+        <div class="tl-sub">ROI achieved</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ WHY GCNA (dark) ═══════════ -->
+<section id="why">
+  <div class="wrap">
+    <div class="sec-head light fade-in">
+      <span class="eyebrow">Why GCNA</span>
+      <h2>You Inherit Everything<br>We've Already Built.</h2>
+      <p>Eight years of refinement. A live buyer network. A standardized playbook. You don't start from scratch — you start from ahead.</p>
+    </div>
+    <div class="why-grid fade-in">
+      <div class="why-card">
+        <span class="why-icon">🔗</span>
+        <div class="why-title">Buyers Secured From Day 1</div>
+        <div class="why-text">GCNA manages all buyer relationships on behalf of the partner network — leveraging collective scale to secure Year-5 favorable pricing structures from the moment your first load ships. No negotiations. No uncertainty.</div>
+      </div>
+      <div class="why-card">
+        <span class="why-icon">📋</span>
+        <div class="why-title">8 Years of Tested Refinement</div>
+        <div class="why-text">This model has been operating since 2017 and was formally piloted with Goodwill partners across multiple regions in 2024. You're not testing an idea — you're inheriting a playbook that already works at scale.</div>
+      </div>
+      <div class="why-card">
+        <span class="why-icon">📖</span>
+        <div class="why-title">Complete Operations Binder</div>
+        <div class="why-text">Sorting standards, daily audit forms, production tracking tools, QA procedures, training checklists, and equipment guides. Everything needed to run the operation is documented and ready from Day 1.</div>
+      </div>
+      <div class="why-card">
+        <span class="why-icon">📊</span>
+        <div class="why-title">Power BI Dashboards Included</div>
+        <div class="why-text">Real-time visibility into error rates, production volumes, load performance, and revenue metrics for your team and GCNA. Executive-level reporting built into the model — no custom development required.</div>
+      </div>
+      <div class="why-card">
+        <span class="why-icon">🤝</span>
+        <div class="why-title">A Growing Partner Network</div>
+        <div class="why-text">When you join, you join a community. Peer calls, shared tools, benchmarking data, and best-practice exchange with other Goodwill organizations running the same model across the country.</div>
+      </div>
+      <div class="why-card">
+        <span class="why-icon">🌐</span>
+        <div class="why-title">Full Destination Transparency</div>
+        <div class="why-text">Every load is tracked to its final buyer. GCNA's network prioritizes domestic reuse channels and responsible export destinations — aligning your salvage operations directly with Goodwill's sustainability mission.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ OPERATIONAL RIGOR ═══════════ -->
+<section id="rigor">
+  <div class="wrap">
+    <div class="rigor-grid">
+      <div class="fade-in">
+        <span class="eyebrow">Operational standards</span>
+        <h2 style="font-family:var(--serif);font-size:clamp(28px,3.5vw,44px);font-weight:700;color:var(--navy);line-height:1.15;margin-bottom:20px;">A Controlled System.<br>Not Just a Program.</h2>
+        <p>Every partner in the GCNA network operates within the same standardized framework: daily QA audit workflows, a required ≤5% error rate before any load is authorized to ship, and production tracking dashboards providing real-time visibility to both your team and GCNA.</p>
+        <p>This isn't a loose affiliation. It's a managed model with accountability built in — because your buyers, and every other partner in the network, depend on consistent product quality.</p>
+      </div>
+      <div class="metrics-grid fade-in delay-1">
+        <div class="metric-card">
+          <div class="metric-num">≤5<span>%</span></div>
+          <div class="metric-lbl">Maximum error rate before any load is authorized to ship</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-num" style="font-size:28px;padding-top:6px;">Daily</div>
+          <div class="metric-lbl">QA audits required across all grading stations and shifts</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-num">100<span>%</span></div>
+          <div class="metric-lbl">Buyer destination transparency on every load shipped</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-num" style="font-size:24px;padding-top:8px;">Annual</div>
+          <div class="metric-lbl">Recertification required for all QA and management staff</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ QUALIFICATION ═══════════ -->
+<section id="qualify">
+  <div class="wrap">
+    <div class="qualify-grid">
+      <div class="fade-in">
+        <span class="eyebrow">Is this right for you?</span>
+        <h2>Built for Organizations<br>Ready to Scale.</h2>
+        <p>This program delivers its strongest results for organizations with the volume, space, and leadership commitment to support a full grading operation.</p>
+        <ul class="checklist">
+          <li>
+            <span class="chk">✓</span>
+            <span><span class="chk-bold">Volume:</span> 80,000+ lbs per month of gradable textiles — a minimum of 2 loads per month is required for financial sustainability</span>
+          </li>
+          <li>
+            <span class="chk">✓</span>
+            <span><span class="chk-bold">Space:</span> 5,000 sq ft of dedicated space for sorting stations, staging areas, and equipment</span>
+          </li>
+          <li>
+            <span class="chk">✓</span>
+            <span><span class="chk-bold">Team:</span> A Grading Manager, QA Grader, cloth sorters, runners, baler operator, and forklift operator</span>
+          </li>
+          <li>
+            <span class="chk">✓</span>
+            <span><span class="chk-bold">Leadership support:</span> Organizational commitment to establishing textile grading as a formal business line</span>
+          </li>
+          <li>
+            <span class="chk">✓</span>
+            <span><span class="chk-bold">Process discipline:</span> Willingness to implement daily audits, production tracking, and quality reporting standards</span>
+          </li>
+        </ul>
+      </div>
+      <div class="fade-in delay-1">
+        <div class="warn-box">
+          <strong>⚠️ Volume minimum:</strong> Organizations producing fewer than 2 loads per month after ramp-up are not financially viable in this model. At 1 load per month, operations incur a recurring monthly deficit primarily driven by fixed labor costs. This is a business line — and we're committed to setting every partner up for genuine long-term success.
+        </div>
+        <div class="pilot-box">
+          <strong>🟢 Not sure if you qualify?</strong><br><br>
+          The Pilot Program was designed for this moment. GCNA grades 2–4 loads from your facility, analyzes results based on your actual product mix, and delivers a customized ROI report — at no cost and no commitment. You decide what to do next only after seeing the data.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ PATH TO PARTNERSHIP ═══════════ -->
+<section id="path">
+  <div class="wrap">
+    <div class="sec-head fade-in">
+      <span class="eyebrow">The process</span>
+      <h2>Seven Steps. One Proven Path.</h2>
+      <p>From your first conversation to your first graded load. Here's exactly what the process looks like — no surprises.</p>
+    </div>
+    <div class="steps fade-in">
+      <div class="step-row">
+        <div class="step-circ">1</div>
+        <div>
+          <div class="step-title">Submit your letter of interest</div>
+          <div class="step-desc">Complete the short form below. Tell us about your organization, your volume, and your interest level. We'll follow up within 2 business days to schedule your discovery call.</div>
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-circ">2</div>
+        <div>
+          <div class="step-title">Discovery call with GCNA</div>
+          <div class="step-desc">A 30-minute conversation with Brady and the GCNA team. We walk through the program together — the model, the investment, the timeline, and how it fits your organization. You ask every question you have. No pressure, no pitch.</div>
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-circ">3</div>
+        <div>
+          <div class="step-title">Zero-commitment pilot <span class="badge">Lowest-risk entry</span></div>
+          <div class="step-desc">Your organization sends 2–4 loads of your highest-quality textiles. GCNA grades them, analyzes the results against national benchmarks, and delivers a customized ROI report built specifically around your product mix and volume. No fees. No obligation to continue.</div>
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-circ">4</div>
+        <div>
+          <div class="step-title">Organizational alignment</div>
+          <div class="step-desc">Your leadership team reviews the pilot data and confirms intent to move forward. GCNA is available to present directly to your executive team at this stage. Formal intake documentation and NDA are completed at this step.</div>
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-circ">5</div>
+        <div>
+          <div class="step-title">Readiness interview and facility review</div>
+          <div class="step-desc">GCNA assesses your space, staffing plan, and operational readiness for launching a grading operation. You receive a Partner Readiness Packet with facility specs, equipment guides, staffing templates, and sample financial projections.</div>
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-circ">6</div>
+        <div>
+          <div class="step-title">Infrastructure confirmation</div>
+          <div class="step-desc">You confirm access to or a sourcing plan for required space, equipment, and staffing. GCNA provides vendor recommendations and guidance throughout this phase.</div>
+        </div>
+      </div>
+      <div class="step-row">
+        <div class="step-circ">7</div>
+        <div>
+          <div class="step-title">Sign the partner agreement</div>
+          <div class="step-desc">The formal agreement defines roles, responsibilities, pricing structure, load commitments, and quality expectations. Program onboarding begins immediately upon signing.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ PDF OVERVIEW ═══════════ -->
+<section id="pdf-overview" style="background:var(--mist);padding:80px 32px;">
+  <div class="wrap" style="max-width:var(--wrap);margin:0 auto;">
+    <div class="sec-head fade-in" style="margin-bottom:40px;">
+      <span class="eyebrow">Program Overview</span>
+      <h2>Download or Browse the Full Deck</h2>
+      <p>Everything you need to share internally — mission, model, investment, and ROI math — in one place.</p>
+    </div>
+    <div class="fade-in" style="border:1px solid var(--border);border-radius:6px;overflow:hidden;box-shadow:0 8px 32px rgba(10,44,94,0.10);">
+      <div style="background:var(--navy);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;">
+        <span style="font-family:var(--sans);font-size:12px;font-weight:500;color:rgba(255,255,255,0.6);letter-spacing:0.06em;">GCNA Textile Circularity Program — Master Presentation</span>
+        <a href="GCNA_Textile_Program_Master_Presentation.pdf" download style="font-family:var(--sans);font-size:12px;font-weight:500;color:var(--teal);text-decoration:none;letter-spacing:0.04em;padding:6px 16px;border:1px solid var(--teal);border-radius:3px;transition:all 0.2s;" onmouseover="this.style.background='var(--teal)';this.style.color='#fff'" onmouseout="this.style.background='transparent';this.style.color='var(--teal)'">↓ Download PDF</a>
+      </div>
+      <iframe 
+        src="GCNA_Textile_Program_Master_Presentation.pdf"
+        width="100%"
+        height="680px"
+        style="display:block;border:none;"
+        title="GCNA Textile Program Overview"
+      ></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FAQ ═══════════ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head fade-in">
+      <span class="eyebrow">Common questions</span>
+      <h2>Frequently Asked Questions</h2>
+    </div>
+    <div class="faq-wrap fade-in">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          What does the pilot actually involve?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">Your organization ships 2–4 loads of your highest-quality textiles — store pulls or pre-outlet material — to GCNA. We grade them using our full operational standards, analyze the results against national benchmarks, and build a customized ROI report specific to your product mix and current volume. There is no fee for the pilot and no commitment required to move forward afterward.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          What internal resources do we need before getting started?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">Before committing to the full program, you'll need organizational leadership support and a clear path to dedicated facility space (5,000 sq ft minimum). GCNA provides detailed staffing templates, equipment guides, and hiring timelines as part of the onboarding package. You don't need everything in place to begin the conversation — that's what the pilot and readiness review process is for.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          How long until we see revenue from graded loads?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">Partners should expect a 6-month ramp period from the start of onboarding before the first revenue-generating load ships. ROI on the full investment is projected at 7–18 months depending on load volume — organizations running 3 loads per month typically reach ROI in approximately 7 months. These are conservative projections based on pilot data; actual results will vary by product mix, staffing, and operational efficiency.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          What if we complete the pilot and decide not to proceed?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">Nothing. There is no obligation, no fee, and no penalty. The pilot was specifically designed so organizations can evaluate the opportunity with real data before committing. If it's not the right fit, we want to know that as much as you do.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          We're already selling our salvage textiles. Why change our current arrangement?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">Most Goodwill organizations currently sell mixed, ungraded salvage to third-party brokers at $0.10–$0.15 per pound with zero visibility into where it goes. This model lets your organization capture the margin those brokers currently take, verify the destination of every load, and build a stable, high-margin revenue stream in-house — from the same textiles you're already moving. The pilot will show you exactly what that difference looks like for your specific operation.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          What does ongoing support from GCNA look like?
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-a">Support is structured across three phases and doesn't end at onboarding. In Phase 1, GCNA provides weekly calls and two on-site training visits covering both quality audits of your first full load. In Phase 2, you receive bi-weekly calls and quarterly on-site audits. In Phase 3 (sustained operations), you receive monthly calls, quarterly audits, annual recertification support, Power BI dashboards, and peer networking with other Goodwill grading partners.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CTA + FORM ═══════════ -->
+<section id="cta">
+  <div class="wrap">
+    <div class="fade-in" style="text-align:center;margin-bottom:48px;">
+      <span class="eyebrow">Get started</span>
+      <h2 class="cta-head">Ready to find out what your<br>textiles are actually worth?</h2>
+      <p class="cta-sub">Fill out the short form below. We'll be in touch within 2 business days — no commitment, no pressure.</p>
+    </div>
+
+    <!-- ════════════════════════════════════════════════════
+         FORM EMBED — Instructions for Brady:
+         1. Go to tally.so and create a free account
+         2. Build your form with the 10 questions from the plan
+         3. Click Share → Embed → copy the iframe code
+         4. Replace the entire <div class="form-shell">...</div>
+            block below with:
+            <iframe data-tally-src="https://tally.so/embed/YOUR_ID"
+              width="100%" height="600" frameborder="0"
+              marginheight="0" marginwidth="0" title="Interest Form">
+            </iframe>
+            <script src="https://tally.so/widgets/embed.js" async></script>
+         ════════════════════════════════════════════════════ -->
+    <div class="form-shell fade-in" style="padding:0;overflow:hidden;min-height:520px;">
+      <iframe 
+        src="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=IP_1R6m1MEWTdvn769DtFGmI2QRyCdZJvajWWAMi-_FURTc1MVVJVTZKQjgyQlRWV0dVRlBNNEIyRy4u&embed=true"
+        width="100%"
+        height="520px"
+        frameborder="0"
+        marginwidth="0"
+        marginheight="0"
+        style="border:none;width:100%;display:block;"
+        allowfullscreen
+        title="GCNA Textile Circularity Program — Discovery Call Request"
+      ></iframe>
+    </div>
+
+    <div class="what-next fade-in">
+      <h4>What happens next</h4>
+      <div class="next-row">
+        <div class="next-n">1</div>
+        <div class="next-t">A 30-minute discovery call with Brady and the GCNA team — scheduled at your convenience.</div>
+      </div>
+      <div class="next-row">
+        <div class="next-n">2</div>
+        <div class="next-t">A high-level ROI discussion based on your organization's current volume and product mix.</div>
+      </div>
+      <div class="next-row">
+        <div class="next-n">3</div>
+        <div class="next-t">Open Q&amp;A on investment, staffing, timeline, and fit — no pressure, no sales pitch.</div>
+      </div>
+    </div>
+
+    <div class="contact-block fade-in">
+      <div class="contact-name">Brady Ettenson</div>
+      <div class="contact-role">Business Development Manager — GCNA Textile Circularity Program</div>
+      <a href="mailto:Brady.ettenson@goodwillAZ.org" class="contact-email">Brady.ettenson@goodwillAZ.org</a>
+      <div class="contact-cred">Brady has worked directly with Goodwill partner organizations to develop, launch, and refine textile grading operations — and is the primary point of contact throughout the entire partnership process.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+  <p>© 2025 Goodwill of Central and Northern Arizona · The GCNA Textile Circularity Program is intended for Goodwill member organizations only · This page is not publicly advertised</p>
+</footer>
+
+<!-- ═══════════ SCRIPTS ═══════════ -->
+<script>
+  /* ── Nav scroll behavior ── */
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 50);
+  }, { passive: true });
+
+  /* ── Scroll-triggered fade-in ── */
+  const faders = document.querySelectorAll('.fade-in');
+  const fadeObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); fadeObserver.unobserve(e.target); }
+    });
+  }, { threshold: 0.10, rootMargin: '0px 0px -40px 0px' });
+  faders.forEach(el => fadeObserver.observe(el));
+
+  /* ── Animated stat counters ── */
+  function animateCount(el, target, duration) {
+    let start = null;
+    const step = ts => {
+      if (!start) start = ts;
+      const p = Math.min((ts - start) / duration, 1);
+      const ease = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(ease * target);
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+  const counters = document.querySelectorAll('.counter');
+  const counterObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        animateCount(e.target, parseInt(e.target.dataset.target), 1800);
+        counterObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(el => counterObs.observe(el));
+
+  /* ── FAQ accordion ── */
+  function toggleFaq(btn) {
+    const item = btn.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+</script>
+
+</body>
+</html>
